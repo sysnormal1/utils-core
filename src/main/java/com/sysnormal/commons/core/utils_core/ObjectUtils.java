@@ -1,5 +1,8 @@
 package com.sysnormal.commons.core.utils_core;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -11,6 +14,8 @@ import java.util.function.Function;
  * @version 1.0.0
  */
 public final class ObjectUtils {
+
+    private static final Logger logger = LoggerFactory.getLogger(ObjectUtils.class);
 
     /**
      * private constructor avoid instantiate this class
@@ -64,7 +69,7 @@ public final class ObjectUtils {
 
         } catch (Exception e) {
             // loga se quiser, mas não quebra o fluxo de auth
-            e.printStackTrace();
+            logger.warn("setPropertyFromMap: {}", e.getMessage(), e);
         }
     }
 
